@@ -1,0 +1,112 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix edu: <http://example.org/reading-education#> .
+
+#################################################################
+#    Classes (클래스 정의: 다이어그램의 주요 범주)
+#################################################################
+
+# 상위 개념: 독서 교육 모델 요소
+edu:ReadingEducationElement a owl:Class ;
+    rdfs:label "독서 교육 요소"@ko .
+
+# 1. 구체적 독서 전략 기법 (왼쪽 리스트 1~14)
+edu:ReadingStrategyMethod a owl:Class ;
+    rdfs:subClassOf edu:ReadingEducationElement ;
+    rdfs:label "독서 전략 기법"@ko .
+
+# 2. 인지 전략 (중앙 표의 행/Row)
+edu:CognitiveStrategy a owl:Class ;
+    rdfs:subClassOf edu:ReadingEducationElement ;
+    rdfs:label "인지 전략"@ko .
+
+# 3. 텍스트(글)의 구조 (상단 X축)
+edu:TextStructure a owl:Class ;
+    rdfs:subClassOf edu:ReadingEducationElement ;
+    rdfs:label "텍스트(글)의 구조"@ko .
+
+# 4. 독서의 과정 (우측 Y축)
+edu:ReadingPhase a owl:Class ;
+    rdfs:subClassOf edu:ReadingEducationElement ;
+    rdfs:label "독서의 과정"@ko .
+
+# 5. 텍스트(글)의 종류 (하단 Z축)
+edu:TextType a owl:Class ;
+    rdfs:subClassOf edu:ReadingEducationElement ;
+    rdfs:label "텍스트(글)의 종류"@ko .
+
+
+#################################################################
+#    Properties (속성 정의: 요소 간의 관계)
+#################################################################
+
+# 전략이 특정 독서 단계에 사용됨
+edu:usedInPhase a owl:ObjectProperty ;
+    rdfs:domain edu:ReadingStrategyMethod ;
+    rdfs:range edu:ReadingPhase ;
+    rdfs:label "사용되는 단계"@ko .
+
+# 전략이 특정 텍스트 구조 분석에 적합함
+edu:applicableToStructure a owl:ObjectProperty ;
+    rdfs:domain edu:ReadingStrategyMethod ;
+    rdfs:range edu:TextStructure ;
+    rdfs:label "적용 가능한 구조"@ko .
+
+# 전략이 특정 인지 과정을 수행함
+edu:performsCognitiveFunction a owl:ObjectProperty ;
+    rdfs:domain edu:ReadingStrategyMethod ;
+    rdfs:range edu:CognitiveStrategy ;
+    rdfs:label "수행하는 인지 기능"@ko .
+
+
+#################################################################
+#    Individuals (인스턴스: 이미지 내의 구체적 항목들)
+#################################################################
+
+# --- 1. 구체적 독서 전략 기법 (1~14) ---
+edu:Method_01 a edu:ReadingStrategyMethod ; rdfs:label "① 예측안내하기"@ko .
+edu:Method_02 a edu:ReadingStrategyMethod ; rdfs:label "② 브레인스토밍"@ko .
+edu:Method_03 a edu:ReadingStrategyMethod ; rdfs:label "③ SQ3R"@ko .
+edu:Method_04 a edu:ReadingStrategyMethod ; rdfs:label "④ 마인드맵"@ko .
+edu:Method_05 a edu:ReadingStrategyMethod ; rdfs:label "⑤ 캐릭터 차트"@ko .
+edu:Method_06 a edu:ReadingStrategyMethod ; rdfs:label "⑥ 앙케이트/질문표"@ko .
+edu:Method_07 a edu:ReadingStrategyMethod ; rdfs:label "⑦ KWL"@ko .
+edu:Method_08 a edu:ReadingStrategyMethod ; rdfs:label "⑧ 요약기법"@ko .
+edu:Method_09 a edu:ReadingStrategyMethod ; rdfs:label "⑨ 그래픽조직자"@ko .
+edu:Method_10 a edu:ReadingStrategyMethod ; rdfs:label "⑩ QAR"@ko .
+edu:Method_11 a edu:ReadingStrategyMethod ; rdfs:label "⑪ 이야기지도"@ko .
+edu:Method_12 a edu:ReadingStrategyMethod ; rdfs:label "⑫ 생각 말하기"@ko .
+edu:Method_13 a edu:ReadingStrategyMethod ; rdfs:label "⑬ 건너뛰며 읽기"@ko .
+edu:Method_14 a edu:ReadingStrategyMethod ; rdfs:label "⑭ 훑어 읽기"@ko .
+
+# --- 2. 인지 전략 (중앙 행) ---
+edu:Cog_ClarifyPurpose a edu:CognitiveStrategy ; rdfs:label "독서목적 명료화"@ko .
+edu:Cog_ActivatePriorKnowledge a edu:CognitiveStrategy ; rdfs:label "사전지식활성화"@ko .
+edu:Cog_QuestionGeneration a edu:CognitiveStrategy ; rdfs:label "질의형성"@ko .
+edu:Cog_InferencePrediction a edu:CognitiveStrategy ; rdfs:label "추론/예측"@ko .
+edu:Cog_Monitoring a edu:CognitiveStrategy ; rdfs:label "모니터링"@ko .
+edu:Cog_CheckSpecificInfo a edu:CognitiveStrategy ; rdfs:label "특정정보확인"@ko .
+edu:Cog_SummarySynthesis a edu:CognitiveStrategy ; rdfs:label "요약/종합"@ko .
+
+# --- 3. 텍스트(글)의 구조 (상단 컬럼) ---
+edu:Struct_CauseEffect a edu:TextStructure ; rdfs:label "원인/결과"@ko .
+edu:Struct_ConceptExplanation a edu:TextStructure ; rdfs:label "개념/설명"@ko .
+edu:Struct_ActionResult a edu:TextStructure ; rdfs:label "행동/결과"@ko .
+edu:Struct_ProblemSolution a edu:TextStructure ; rdfs:label "문제/해결"@ko .
+edu:Struct_ClaimEvidence a edu:TextStructure ; rdfs:label "주장/근거"@ko .
+edu:Struct_CompareContrast a edu:TextStructure ; rdfs:label "비교/대조"@ko .
+edu:Struct_Classification a edu:TextStructure ; rdfs:label "분류/구분"@ko .
+edu:Struct_Narrative a edu:TextStructure ; rdfs:label "서사"@ko .
+
+# --- 4. 독서의 과정 (우측) ---
+edu:Phase_PreReading a edu:ReadingPhase ; rdfs:label "독서 전"@ko .
+edu:Phase_DuringReading a edu:ReadingPhase ; rdfs:label "독서 중"@ko .
+edu:Phase_PostReading a edu:ReadingPhase ; rdfs:label "독서 후"@ko .
+
+# --- 5. 텍스트(글)의 종류 (하단) ---
+edu:Type_Fact a edu:TextType ; rdfs:label "사실"@ko .
+edu:Type_Argument a edu:TextType ; rdfs:label "주장"@ko .
+edu:Type_Appreciation a edu:TextType ; rdfs:label "감상"@ko .
+edu:Type_Social a edu:TextType ; rdfs:label "친교"@ko .

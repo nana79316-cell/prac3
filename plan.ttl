@@ -1,0 +1,229 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix plan: <http://example.org/lesson-plan/> .
+
+# 외부 네임스페이스 (기존 파일들의 prefix 참조)
+@prefix strat: <http://example.org/reading-education#> .   # metr.ttl
+@prefix gagne: <http://example.org/gagne-instruction#> .   # nineevent.ttl
+@prefix act: <http://example.org/gagne-scaffolding#> .     # nineact.ttl
+@prefix std: <http://example.org/curriculum/2022/elementary/standard/> . # 2022.ttl
+
+#################################################################
+#    Ontology Schema: 수업지도안 구조 정의
+#################################################################
+
+plan:LessonPlan a owl:Class ;
+    rdfs:label "수업 지도안"@ko ;
+    rdfs:comment "특정 성취기준 달성을 위해 설계된 일련의 수업 과정"@ko .
+
+plan:LessonStep a owl:Class ;
+    rdfs:label "수업 단계"@ko ;
+    rdfs:comment "가네의 수업 사태에 따른 구체적인 수업 활동 단위"@ko .
+
+# 속성 정의
+plan:targetStandard a owl:ObjectProperty ;
+    rdfs:domain plan:LessonPlan ;
+    rdfs:range <http://example.org/curriculum/AchievementStandard> ;
+    rdfs:label "목표 성취기준"@ko .
+
+plan:hasStep a owl:ObjectProperty ;
+    rdfs:domain plan:LessonPlan ;
+    rdfs:range plan:LessonStep ;
+    rdfs:label "수업 단계"@ko .
+
+plan:correspondsToEvent a owl:ObjectProperty ;
+    rdfs:domain plan:LessonStep ;
+    rdfs:range gagne:InstructionalEvent ;
+    rdfs:label "해당 수업 사태"@ko .
+
+plan:usesActivity a owl:ObjectProperty ;
+    rdfs:domain plan:LessonStep ;
+    rdfs:range act:ScaffoldingActivity ;
+    rdfs:label "적용된 비계설정 활동"@ko .
+
+plan:usesStrategy a owl:ObjectProperty ;
+    rdfs:domain plan:LessonStep ;
+    rdfs:range strat:ReadingStrategyMethod ;
+    rdfs:label "적용된 독서/학습 전략"@ko .
+
+
+#################################################################
+#    Instances: 국어과 수업지도안 (5개)
+#################################################################
+
+### 1. [4국01-01] 듣기 및 요약 ###
+plan:Plan_4Kor01-01 a plan:LessonPlan ;
+    rdfs:label "듣기 내용을 요약하는 수업"@ko ;
+    plan:targetStandard std:4Kor01-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_01 ; # 주의 획득
+        plan:usesActivity act:Act_Interest ;
+        plan:usesStrategy strat:Method_01    # 예측안내하기
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_05 ; # 학습 안내 제공
+        plan:usesActivity act:Act_CognitiveStructure ;
+        plan:usesStrategy strat:Method_08, strat:Method_09 # 요약기법, 그래픽조직자
+    ] .
+
+### 2. [4국02-01] 글의 의미 파악 및 유창성 ###
+plan:Plan_4Kor02-01 a plan:LessonPlan ;
+    rdfs:label "유창하게 소리 내어 읽기 수업"@ko ;
+    plan:targetStandard std:4Kor02-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_03 ; # 선수 학습 회상
+        plan:usesActivity act:Act_ActivateBackground ;
+        plan:usesStrategy strat:Method_02    # 브레인스토밍
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_06 ; # 수행 유도
+        plan:usesActivity act:Act_InvitePartic ;
+        plan:usesStrategy strat:Method_13, strat:Method_14 # 건너뛰며 읽기, 훑어 읽기
+    ] .
+
+### 3. [4국03-01] 문단 쓰기 및 고쳐 쓰기 ###
+plan:Plan_4Kor03-01 a plan:LessonPlan ;
+    rdfs:label "중심 문장과 뒷받침 문장 쓰기 수업"@ko ;
+    plan:targetStandard std:4Kor03-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_04 ; # 자극 제시
+        plan:usesActivity act:Act_Modeling ;
+        plan:usesStrategy strat:Method_04    # 마인드맵 (글감 구조화)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_09 ; # 파지 및 전이
+        plan:usesActivity act:Act_Writing ;
+        plan:usesStrategy strat:Method_12    # 생각 말하기 (동료 피드백)
+    ] .
+
+### 4. [4국04-01] 단어 간 의미 관계 파악 ###
+plan:Plan_4Kor04-01 a plan:LessonPlan ;
+    rdfs:label "단어의 의미 관계 탐구 수업"@ko ;
+    plan:targetStandard std:4Kor04-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_05 ; # 학습 안내
+        plan:usesActivity act:Act_DemoThinking ;
+        plan:usesStrategy strat:Method_09    # 그래픽조직자 (의미망 그리기)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_08 ; # 수행 평가
+        plan:usesActivity act:Act_Questioning ;
+        plan:usesStrategy strat:Method_10    # QAR (질문 관계 파악)
+    ] .
+
+### 5. [4국05-01] 인물과 이야기 흐름 감상 ###
+plan:Plan_4Kor05-01 a plan:LessonPlan ;
+    rdfs:label "이야기 속 인물 탐구 수업"@ko ;
+    plan:targetStandard std:4Kor05-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_04 ; # 자극 제시
+        plan:usesActivity act:Act_DemoExpectation ;
+        plan:usesStrategy strat:Method_11    # 이야기지도 (Story Map)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_06 ; # 수행 유도
+        plan:usesActivity act:Act_InduceClue ;
+        plan:usesStrategy strat:Method_05    # 캐릭터 차트 (인물 분석)
+    ] .
+
+
+#################################################################
+#    Instances: 과학과 수업지도안 (5개)
+#################################################################
+
+### 6. [4과01-01] 힘과 물체의 운동 ###
+plan:Plan_4Sci01-01 a plan:LessonPlan ;
+    rdfs:label "물체를 밀고 당기기 수업"@ko ;
+    plan:targetStandard std:4Sci01-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_01 ; # 주의 획득
+        plan:usesActivity act:Act_Demo ;     # 시범 보이기
+        plan:usesStrategy strat:Method_01    # 예측안내하기 (결과 예측)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_04 ; # 자극 제시
+        plan:usesActivity act:Act_MidDistance ;
+        plan:usesStrategy strat:Method_03    # SQ3R (관찰 방법 읽기)
+    ] .
+
+### 7. [4과02-01] 동물의 분류 ###
+plan:Plan_4Sci02-01 a plan:LessonPlan ;
+    rdfs:label "동물 분류하기 수업"@ko ;
+    plan:targetStandard std:4Sci02-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_05 ; # 학습 안내
+        plan:usesActivity act:Act_TaskControl ;
+        plan:usesStrategy strat:Method_09    # 그래픽조직자 (벤 다이어그램 등 분류)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_07 ; # 피드백 제공
+        plan:usesActivity act:Act_MarkKeyFeature ;
+        plan:usesStrategy strat:Method_10    # QAR (분류 기준 확인 질문)
+    ] .
+
+### 8. [4과03-01] 식물의 분류 ###
+plan:Plan_4Sci03-01 a plan:LessonPlan ;
+    rdfs:label "식물 관찰 및 분류 수업"@ko ;
+    plan:targetStandard std:4Sci03-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_02 ; # 목표 제시
+        plan:usesActivity act:Act_EncourageNeeds ;
+        plan:usesStrategy strat:Method_07    # KWL (아는 것, 알고 싶은 것 작성)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_06 ; # 수행 유도
+        plan:usesActivity act:Act_ComplexLang ;
+        plan:usesStrategy strat:Method_09    # 그래픽조직자 (식물 도감 만들기)
+    ] .
+
+### 9. [4과04-01] 동물의 한살이 ###
+plan:Plan_4Sci04-01 a plan:LessonPlan ;
+    rdfs:label "배추흰나비 한살이 관찰 수업"@ko ;
+    plan:targetStandard std:4Sci04-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_05 ; # 학습 안내
+        plan:usesActivity act:Act_GuidePractice ;
+        plan:usesStrategy strat:Method_11    # 이야기지도 (성장 과정 순서도)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_09 ; # 파지 및 전이
+        plan:usesActivity act:Act_Writing ;  # 관찰 일지 쓰기
+        plan:usesStrategy strat:Method_08    # 요약기법
+    ] .
+
+### 10. [4과05-01] 물질의 성질과 분류 ###
+plan:Plan_4Sci05-01 a plan:LessonPlan ;
+    rdfs:label "물질의 성질 비교 수업"@ko ;
+    plan:targetStandard std:4Sci05-01 ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_03 ; # 선수 학습 상기
+        plan:usesActivity act:Act_Concretization ;
+        plan:usesStrategy strat:Method_02    # 브레인스토밍 (우리 주변의 물질)
+    ] ;
+    plan:hasStep [
+        a plan:LessonStep ;
+        plan:correspondsToEvent gagne:Event_05 ; # 학습 안내
+        plan:usesActivity act:Act_DirectTeaching ;
+        plan:usesStrategy strat:Method_09    # 그래픽조직자 (표를 통한 성질 비교)
+    ] .

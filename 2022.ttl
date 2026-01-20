@@ -1,0 +1,89 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix edu: <http://example.org/curriculum/> .
+@prefix std: <http://example.org/curriculum/2022/elementary/standard/> .
+
+### 클래스 및 학년군 정의 ###
+
+edu:AchievementStandard a rdfs:Class ;
+    rdfs:label "성취기준"@ko ;
+    rdfs:comment "국가 교육과정에서 제시하는 교과목별 성취해야 할 기준"@ko .
+
+edu:GradeCluster_3_4 a edu:GradeCluster ;
+    rdfs:label "초등학교 3~4학년군"@ko .
+
+### 교과목 정의 ###
+
+edu:Subject_Korean a edu:Subject ;
+    rdfs:label "국어"@ko .
+
+edu:Subject_Science a edu:Subject ;
+    rdfs:label "과학"@ko .
+
+
+### 1. 국어과 성취기준 데이터 ###
+
+std:4Kor01-01 a edu:AchievementStandard ;
+    edu:code "[4국01-01]" ;
+    edu:subject edu:Subject_Korean ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "중요한 내용과 주제를 파악하며 듣고 그 내용을 요약한다."@ko .
+
+std:4Kor02-01 a edu:AchievementStandard ;
+    edu:code "[4국02-01]" ;
+    edu:subject edu:Subject_Korean ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "글의 의미를 파악하며 유창하게 글을 읽는다."@ko .
+
+std:4Kor03-01 a edu:AchievementStandard ;
+    edu:code "[4국03-01]" ;
+    edu:subject edu:Subject_Korean ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "중심 문장과 뒷받침 문장을 갖추어 문단을 쓰고, 문장과 문단을 중심으로 고쳐 쓴다."@ko .
+
+std:4Kor04-01 a edu:AchievementStandard ;
+    edu:code "[4국04-01]" ;
+    edu:subject edu:Subject_Korean ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "단어와 단어 간의 의미 관계를 파악한다."@ko .
+
+std:4Kor05-01 a edu:AchievementStandard ;
+    edu:code "[4국05-01]" ;
+    edu:subject edu:Subject_Korean ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "인물과 이야기의 흐름을 중심으로 작품을 감상한다."@ko .
+
+
+### 2. 과학과 성취기준 데이터 ###
+
+std:4Sci01-01 a edu:AchievementStandard ;
+    edu:code "[4과01-01]" ;
+    edu:subject edu:Subject_Science ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "일상생활에서 힘과 관련된 현상에 흥미를 갖고, 물체를 밀거나 당길 때 나타나는 현상을 관찰할 수 있다."@ko .
+
+std:4Sci02-01 a edu:AchievementStandard ;
+    edu:code "[4과02-01]" ;
+    edu:subject edu:Subject_Science ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "여러 가지 동물을 관찰하여 특징에 따라 동물을 분류할 수 있다."@ko .
+
+std:4Sci03-01 a edu:AchievementStandard ;
+    edu:code "[4과03-01]" ;
+    edu:subject edu:Subject_Science ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "여러 가지 식물을 관찰하여 특징에 따라 식물을 분류할 수 있다."@ko .
+
+std:4Sci04-01 a edu:AchievementStandard ;
+    edu:code "[4과04-01]" ;
+    edu:subject edu:Subject_Science ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "동물의 한살이를 직접 관찰하고, 관찰한 내용을 글과 그림으로 표현할 수 있다."@ko .
+
+std:4Sci05-01 a edu:AchievementStandard ;
+    edu:code "[4과05-01]" ;
+    edu:subject edu:Subject_Science ;
+    edu:targetGrade edu:GradeCluster_3_4 ;
+    schema:description "물체를 이루는 여러 가지 물질의 성질을 비교하고, 물질의 종류에 따라 물체를 분류할 수 있다."@ko .

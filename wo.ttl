@@ -1,0 +1,158 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix site: <http://example.org/reading-system/> .
+@prefix res: <http://example.org/resources/> .
+
+#########################################################
+### 1. 웹사이트 및 메인 구조
+#########################################################
+
+site:ReadingSystem a schema:WebSite ;
+    schema:name "스마트 독서 교육 지원 시스템" ;
+    schema:description "학생들을 위한 9가지 심화 독서 전략 도구와 활동지, 교사를 위한 관리 시스템을 제공하는 통합 플랫폼" ;
+    schema:mainEntity site:HomePage .
+
+site:HomePage a schema:WebPage ;
+    schema:name "메인 인덱스" ;
+    schema:url "index.html" ;
+    schema:description "모든 독서 활동 도구와 관리자 페이지로 연결되는 메인 허브" ;
+    schema:hasPart site:Section_Strategies, site:Section_General, site:Section_Admin .
+
+#########################################################
+### 2. 독서 전략 도구 (Strategies) - 9종
+#########################################################
+
+site:Section_Strategies a schema:SiteNavigationElement ;
+    schema:name "심화 독서 전략 도구" ;
+    schema:description "책의 내용을 깊이 있게 분석하고 구조화하는 9가지 워크시트" ;
+    schema:hasPart 
+        site:Page_KWL,      # 1. KWL
+        site:Page_Venn,     # 2. 벤 다이어그램
+        site:Page_Cause,    # 3. 원인과 결과
+        site:Page_Tree,     # 4. 개념 구조도
+        site:Page_SQ3R,     # 5. SQ3R
+        site:Page_Char,     # 6. 인물 분석
+        site:Page_Flow,     # 7. 사건 흐름도
+        site:Page_Mindmap,  # 8. 마인드맵
+        site:Page_Predict . # 9. 표지 추리
+
+# 1. KWL 차트
+site:Page_KWL a schema:WebPage ;
+    schema:name "KWL 차트" ;
+    schema:url "kwl.html" ;
+    schema:description "배경지식(Know), 알고 싶은 것(Want), 배운 것(Learned)을 정리하는 전략" ;
+    schema:learningResourceType "Worksheet" .
+
+# 2. 비교와 대조 (Venn Diagram)
+site:Page_Venn a schema:WebPage ;
+    schema:name "비교와 대조 (벤 다이어그램)" ;
+    schema:url "venn.html" ;
+    schema:description "두 대상의 공통점과 차이점을 시각적으로 분석하는 도구" ;
+    schema:learningResourceType "Worksheet" .
+
+# 3. 원인과 결과 (Cause & Effect)
+site:Page_Cause a schema:WebPage ;
+    schema:name "원인과 결과 분석" ;
+    schema:url "cause.html" ;
+    schema:description "사건의 발생 원인(Why)과 그로 인한 결과(So What)를 연결하는 도구" ;
+    schema:learningResourceType "Worksheet" .
+
+# 4. 개념 구조도 (Tree/House)
+site:Page_Tree a schema:WebPage ;
+    schema:name "개념 구조도 (House Model)" ;
+    schema:url "tree.html" ;
+    schema:description "글의 주제(지붕), 근거(기둥), 결론(바닥)으로 구조를 파악하는 도구" ;
+    schema:learningResourceType "Worksheet" .
+
+# 5. SQ3R 독서법
+site:Page_SQ3R a schema:WebPage ;
+    schema:name "SQ3R 독서법" ;
+    schema:url "sq3r.html" ;
+    schema:description "훑어보기, 질문하기, 읽기, 되새기기, 검토하기의 5단계 독서 전략" ;
+    schema:learningResourceType "Worksheet" .
+
+# 6. 인물 분석 (Character)
+site:Page_Char a schema:WebPage ;
+    schema:name "인물 분석 스파이더맵" ;
+    schema:url "char.html" ;
+    schema:description "등장인물의 성격, 가치관, 관계 등을 다각도로 분석하는 도구" ;
+    schema:learningResourceType "Worksheet" .
+
+# 7. 사건 흐름도 (Flow)
+site:Page_Flow a schema:WebPage ;
+    schema:name "사건 흐름도" ;
+    schema:url "flow.html" ;
+    schema:description "이야기의 발단, 전개, 위기, 절정, 결말 과정을 시각화하는 도구" ;
+    schema:learningResourceType "Worksheet" .
+
+# 8. 마인드맵 (Mindmap)
+site:Page_Mindmap a schema:WebPage ;
+    schema:name "디지털 마인드맵" ;
+    schema:url "mindmap.html" ;
+    schema:description "주제어를 중심으로 생각을 방사형으로 확장하는 인터랙티브 도구" ;
+    schema:mainEntity res:Script_Mindmap ;
+    schema:learningResourceType "Interactive Tool" .
+
+# 9. 표지/제목 추리 (Predict)
+site:Page_Predict a schema:WebPage ;
+    schema:name "표지 & 제목 추리 탐정" ;
+    schema:url "predict.html" ;
+    schema:description "책의 표지와 제목 단서를 통해 내용을 예측해보는 추리 활동" ;
+    schema:learningResourceType "Worksheet" .
+
+
+#########################################################
+### 3. 일반 활동 (General Activity)
+#########################################################
+
+site:Section_General a schema:SiteNavigationElement ;
+    schema:name "기본 독서 활동" ;
+    schema:hasPart site:Page_Worksheet .
+
+# 독서 활동지
+site:Page_Worksheet a schema:WebPage ;
+    schema:name "독서 활동지 작성" ;
+    schema:url "worksheet.html" ;
+    schema:description "도서 정보와 줄거리, 느낀 점을 기록하여 제출하는 기본 양식" ;
+    schema:significantLink site:Page_Login ; # 푸터의 관리자 링크 연결 표현
+    schema:learningResourceType "Worksheet" .
+
+
+#########################################################
+### 4. 관리자 시스템 (Admin)
+#########################################################
+
+site:Section_Admin a schema:SiteNavigationElement ;
+    schema:name "관리자 시스템" ;
+    schema:hasPart site:Page_Login, site:Page_AdminDashboard .
+
+# 로그인 페이지
+site:Page_Login a schema:WebPage ;
+    schema:name "관리자 로그인" ;
+    schema:url "login.html" ;
+    schema:description "관리자 대시보드 접근을 위한 인증 페이지" .
+
+# 관리자 대시보드
+site:Page_AdminDashboard a schema:WebPage ;
+    schema:name "활동지 제출 현황 대시보드" ;
+    schema:url "admin.html" ;
+    schema:description "학생들의 활동 결과를 모니터링, 검색, 피드백하는 교사용 페이지" ;
+    schema:mainEntity res:Script_Admin .
+
+
+#########################################################
+### 5. 자바스크립트 리소스 (Technical Components)
+#########################################################
+
+res:Script_Mindmap a schema:SoftwareSourceCode ;
+    schema:name "Mindmap Logic" ;
+    schema:url "mindmap.js" ;
+    schema:programmingLanguage "JavaScript" ;
+    schema:description "마인드맵 노드 생성 및 조작 로직" .
+
+res:Script_Admin a schema:SoftwareSourceCode ;
+    schema:name "Admin Dashboard Logic" ;
+    schema:url "admin.js" ;
+    schema:programmingLanguage "JavaScript" ;
+    schema:description "제출 데이터 로드, 차트 렌더링, 파일 내보내기 기능 수행" .

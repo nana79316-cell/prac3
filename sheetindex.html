@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>독서 교육 지원 시스템 | Reading Education Support System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .grid-container {
+            grid-template-columns: repeat(3, 1fr) !important;
+        }
+
+        @media (max-width: 900px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-animation"></div>
+
+    <!-- Fixed Action Buttons -->
+    <div class="fixed-actions">
+        <a href="#admin" class="fab-btn admin-btn" title="관리자 메뉴로 이동">
+            <i class="fa-solid fa-user-gear"></i>
+        </a>
+        <a href="index.html" class="fab-btn home-btn" title="홈으로 이동">
+            <i class="fa-solid fa-house"></i>
+        </a>
+    </div>
+
+    <style>
+        .fixed-actions {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .fab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 3px solid white;
+            color: white;
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .home-btn {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        }
+    </style>
+
+    <main>
+        <!-- Hero Section Removed -->
+
+
+        <section id="strategies" class="strategies-section">
+            <div class="section-header fade-in-on-scroll">
+                <h2>심화 독서 전략 도구</h2>
+                <p>책의 내용을 깊이 있게 분석하고 구조화하는 9가지 워크시트</p>
+            </div>
+
+            <div class="grid-container">
+                <!-- 1. KWL -->
+                <a href="kwl.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-1">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>KWL 차트</h3>
+                        <p>배경지식(Know), 알고 싶은 것(Want), 배운 것(Learned)을 정리하는 전략</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 2. Venn -->
+                <a href="venn.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-2">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>비교와 대조 (벤 다이어그램)</h3>
+                        <p>두 대상의 공통점과 차이점을 시각적으로 분석하는 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 3. Cause -->
+                <a href="cause.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-3">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>원인과 결과 분석</h3>
+                        <p>사건의 발생 원인(Why)과 그로 인한 결과(So What)를 연결하는 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 4. Tree -->
+                <a href="tree.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-4">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>개념 구조도 (House Model)</h3>
+                        <p>글의 주제(지붕), 근거(기둥), 결론(바닥)으로 구조를 파악하는 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 5. SQ3R -->
+                <a href="sq3r.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-5">
+                        <i class="fa-solid fa-glasses"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>SQ3R 독서법</h3>
+                        <p>훑어보기, 질문하기, 읽기, 되새기기, 검토하기의 5단계 독서 전략</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 6. Char -->
+                <a href="char.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-6">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>인물 분석 스파이더맵</h3>
+                        <p>등장인물의 성격, 가치관, 관계 등을 다각도로 분석하는 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 7. Flow -->
+                <a href="flow.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-1">
+                        <i class="fa-solid fa-wave-square"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>사건 흐름도</h3>
+                        <p>이야기의 발단, 전개, 위기, 절정, 결말 과정을 시각화하는 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 8. Mindmap -->
+                <a href="mindmap.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-2">
+                        <i class="fa-solid fa-circle-nodes"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>디지털 마인드맵</h3>
+                        <p>주제어를 중심으로 생각을 방사형으로 확장하는 인터랙티브 도구</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+
+                <!-- 9. Predict -->
+                <a href="predict.html" class="card glass-card hover-lift fade-in-on-scroll">
+                    <div class="card-icon color-3">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>표지 & 제목 추리 탐정</h3>
+                        <p>책의 표지와 제목 단서를 통해 내용을 예측해보는 추리 활동</p>
+                    </div>
+                    <div class="card-action">
+                        <span>바로가기</span>
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section id="admin" class="admin-section">
+            <div class="section-header fade-in-on-scroll">
+                <h2>관리자 시스템</h2>
+                <p>교사용 활동 관리 및 모니터링</p>
+            </div>
+            <div class="admin-grid">
+                <a href="login.html" class="admin-card glass-card hover-scale fade-in-on-scroll">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>로그인</span>
+                </a>
+                <a href="admin.html" class="admin-card glass-card hover-scale fade-in-on-scroll">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>대시보드</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Reading Education Support System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

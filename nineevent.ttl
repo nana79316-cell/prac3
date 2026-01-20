@@ -1,0 +1,150 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix edu: <http://example.org/gagne-instruction#> .
+
+#################################################################
+#    Classes (클래스: 주요 개념 정의)
+#################################################################
+
+# 수업 이론/모델
+edu:InstructionalTheory a owl:Class ;
+    rdfs:label "수업 이론"@ko .
+
+# 수업 사태 (9가지 단계 각각을 의미)
+edu:InstructionalEvent a owl:Class ;
+    rdfs:label "수업 사태"@ko .
+
+# 내재적 인지 과정 (학습자 내부에서 일어나는 심리적 과정)
+edu:InternalProcess a owl:Class ;
+    rdfs:label "내재적 인지 과정"@ko .
+
+
+#################################################################
+#    Properties (속성: 관계 및 데이터 정의)
+#################################################################
+
+# 이론이 포함하는 수업 사태들을 연결
+edu:hasEvent a owl:ObjectProperty ;
+    rdfs:domain edu:InstructionalTheory ;
+    rdfs:range edu:InstructionalEvent ;
+    rdfs:label "포함하는 사태"@ko .
+
+# 수업 사태가 촉진하는 학습자의 인지 과정
+edu:facilitatesProcess a owl:ObjectProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range edu:InternalProcess ;
+    rdfs:label "촉진하는 인지 과정"@ko .
+
+# 수업 사태의 순서 (1~9)
+edu:stepOrder a owl:DatatypeProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range xsd:integer ;
+    rdfs:label "단계 순서"@ko .
+
+# 수업 사태에 대한 설명/예시
+edu:description a owl:DatatypeProperty ;
+    rdfs:domain edu:InstructionalEvent ;
+    rdfs:range xsd:string ;
+    rdfs:label "설명"@ko .
+
+
+#################################################################
+#    Individuals (인스턴스: 9가지 사태의 구체적 데이터)
+#################################################################
+
+# --- 이론 정의 ---
+edu:GagnesModel a edu:InstructionalTheory ;
+    rdfs:label "가네의 9가지 수업 사태"@ko ;
+    rdfs:label "The Nine Events of Instruction"@en .
+
+# --- 1단계: 주의 획득 ---
+edu:Event_01 a edu:InstructionalEvent ;
+    edu:stepOrder 1 ;
+    rdfs:label "주의 획득"@ko, "Gain Attention"@en ;
+    edu:description "학습자의 주의를 집중시키는 단계 (예: 흥미로운 질문, 영상 제시)."@ko ;
+    edu:facilitatesProcess edu:Process_Reception .
+
+edu:Process_Reception a edu:InternalProcess ;
+    rdfs:label "주의 집중"@ko .
+
+# --- 2단계: 학습 목표 제시 ---
+edu:Event_02 a edu:InstructionalEvent ;
+    edu:stepOrder 2 ;
+    rdfs:label "학습 목표 제시"@ko, "Inform Learner of Objectives"@en ;
+    edu:description "학습자가 무엇을 배울지 명확히 알려줌."@ko ;
+    edu:facilitatesProcess edu:Process_Expectancy .
+
+edu:Process_Expectancy a edu:InternalProcess ;
+    rdfs:label "기대 형성"@ko .
+
+# --- 3단계: 선수 학습 회상 촉진 ---
+edu:Event_03 a edu:InstructionalEvent ;
+    edu:stepOrder 3 ;
+    rdfs:label "선수 학습 회상 촉진"@ko, "Stimulate Recall of Prior Learning"@en ;
+    edu:description "이전에 학습한 내용과 연결하도록 도움."@ko ;
+    edu:facilitatesProcess edu:Process_Retrieval .
+
+edu:Process_Retrieval a edu:InternalProcess ;
+    rdfs:label "장기기억 인출"@ko .
+
+# --- 4단계: 자극 제시 ---
+edu:Event_04 a edu:InstructionalEvent ;
+    edu:stepOrder 4 ;
+    rdfs:label "자극 제시"@ko, "Present Stimulus"@en ;
+    edu:description "학습 내용을 시각적/청각적으로 제시."@ko ;
+    edu:facilitatesProcess edu:Process_SelectivePerception .
+
+edu:Process_SelectivePerception a edu:InternalProcess ;
+    rdfs:label "선택적 지각 유도"@ko .
+
+# --- 5단계: 학습 안내 제공 ---
+edu:Event_05 a edu:InstructionalEvent ;
+    edu:stepOrder 5 ;
+    rdfs:label "학습 안내 제공"@ko, "Provide Learning Guidance"@en ;
+    edu:description "학습 전략 및 방법을 안내."@ko ;
+    edu:facilitatesProcess edu:Process_SemanticEncoding .
+
+edu:Process_SemanticEncoding a edu:InternalProcess ;
+    rdfs:label "부호화 도움"@ko .
+
+# --- 6단계: 수행 유도 ---
+edu:Event_06 a edu:InstructionalEvent ;
+    edu:stepOrder 6 ;
+    rdfs:label "수행 유도"@ko, "Elicit Performance"@en ;
+    edu:description "학습자가 배운 것을 직접 해보도록 유도."@ko ;
+    edu:facilitatesProcess edu:Process_Responding .
+
+edu:Process_Responding a edu:InternalProcess ;
+    rdfs:label "반응 및 수행"@ko .
+
+# --- 7단계: 피드백 제공 ---
+edu:Event_07 a edu:InstructionalEvent ;
+    edu:stepOrder 7 ;
+    rdfs:label "피드백 제공"@ko, "Provide Feedback"@en ;
+    edu:description "수행에 대한 즉각적이고 구체적인 피드백."@ko ;
+    edu:facilitatesProcess edu:Process_Reinforcement .
+
+edu:Process_Reinforcement a edu:InternalProcess ;
+    rdfs:label "강화"@ko .
+
+# --- 8단계: 수행 평가 ---
+edu:Event_08 a edu:InstructionalEvent ;
+    edu:stepOrder 8 ;
+    rdfs:label "수행 평가"@ko, "Assess Performance"@en ;
+    edu:description "학습 목표 달성 여부를 평가."@ko ;
+    edu:facilitatesProcess edu:Process_RetrievalReinforcement .
+
+edu:Process_RetrievalReinforcement a edu:InternalProcess ;
+    rdfs:label "인출 및 강화"@ko .
+
+# --- 9단계: 파지 및 전이 증진 ---
+edu:Event_09 a edu:InstructionalEvent ;
+    edu:stepOrder 9 ;
+    rdfs:label "파지 및 전이 증진"@ko, "Enhance Retention and Transfer"@en ;
+    edu:description "학습한 내용을 오래 기억하고 다른 상황에 적용하도록 도움."@ko ;
+    edu:facilitatesProcess edu:Process_Generalization .
+
+edu:Process_Generalization a edu:InternalProcess ;
+    rdfs:label "전이 증진"@ko .

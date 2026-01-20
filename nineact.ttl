@@ -1,0 +1,146 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix edu: <http://example.org/gagne-scaffolding#> .
+
+#################################################################
+#    Classes (클래스 정의)
+#################################################################
+
+# 수업 단계 (좌측 사각형: 1~9단계)
+edu:InstructionalPhase a rdfs:Class ;
+    rdfs:label "수업 사태 단계"@ko .
+
+# 비계설정 활동 (우측 타원형: 구체적 교수 활동)
+edu:ScaffoldingActivity a rdfs:Class ;
+    rdfs:label "비계설정 활동"@ko .
+
+#################################################################
+#    Properties (속성 정의)
+#################################################################
+
+# 단계 순서 (1~9)
+edu:phaseOrder a rdf:Property ;
+    rdfs:domain edu:InstructionalPhase ;
+    rdfs:range xsd:integer ;
+    rdfs:label "단계 순서"@ko .
+
+# 단계에 포함된 구체적 전략/활동을 연결
+edu:hasActivity a rdf:Property ;
+    rdfs:domain edu:InstructionalPhase ;
+    rdfs:range edu:ScaffoldingActivity ;
+    rdfs:label "포함된 비계설정 활동"@ko .
+
+#################################################################
+#    Individuals (데이터 인스턴스)
+#################################################################
+
+# --- 1단계: 주의 집중 ---
+edu:Phase_01 a edu:InstructionalPhase ;
+    rdfs:label "주의 집중"@ko ;
+    edu:phaseOrder 1 ;
+    edu:hasActivity edu:Act_Interest, edu:Act_Demo, edu:Act_LowDistance .
+
+edu:Act_Interest a edu:ScaffoldingActivity ; rdfs:label "흥미 유발하기"@ko .
+edu:Act_Demo a edu:ScaffoldingActivity ; rdfs:label "시범"@ko .
+edu:Act_LowDistance a edu:ScaffoldingActivity ; rdfs:label "낮은 단계의 거리두기"@ko .
+
+# --- 2단계: 수업 목표 제시 ---
+edu:Phase_02 a edu:InstructionalPhase ;
+    rdfs:label "수업 목표 제시"@ko ;
+    edu:phaseOrder 2 ;
+    edu:hasActivity edu:Act_MaintainGoal, edu:Act_MaintainPursuit, edu:Act_EncourageNeeds, edu:Act_ProvideExplain .
+
+edu:Act_MaintainGoal a edu:ScaffoldingActivity ; rdfs:label "학습목표 유지시키기"@ko .
+edu:Act_MaintainPursuit a edu:ScaffoldingActivity ; rdfs:label "목표추구 유지하기"@ko .
+edu:Act_EncourageNeeds a edu:ScaffoldingActivity ; rdfs:label "학습자의 요구를 북돋우고 세분화된 목표 설정하기"@ko .
+edu:Act_ProvideExplain a edu:ScaffoldingActivity ; rdfs:label "설명 제공하기"@ko .
+
+# --- 3단계: 선행 학습 상기 ---
+edu:Phase_03 a edu:InstructionalPhase ;
+    rdfs:label "선행 학습 상기"@ko ;
+    edu:phaseOrder 3 ;
+    edu:hasActivity edu:Act_ReduceFreedom, edu:Act_Planning, edu:Act_ActivateBackground, edu:Act_Concretization .
+
+edu:Act_ReduceFreedom a edu:ScaffoldingActivity ; rdfs:label "자유의 정도 감소시키기"@ko .
+edu:Act_Planning a edu:ScaffoldingActivity ; rdfs:label "계획하기"@ko .
+edu:Act_ActivateBackground a edu:ScaffoldingActivity ; rdfs:label "활성화와 배경 지식의 활용"@ko .
+edu:Act_Concretization a edu:ScaffoldingActivity ; rdfs:label "구체화하기"@ko .
+
+# --- 4단계: 자극 자료 제시 ---
+edu:Phase_04 a edu:InstructionalPhase ;
+    rdfs:label "자극 자료 제시"@ko ;
+    edu:phaseOrder 4 ;
+    edu:hasActivity edu:Act_DemoExpectation, edu:Act_MidDistance, edu:Act_ExplainIfNeeded, edu:Act_Modeling, edu:Act_EncourageQuestion .
+
+edu:Act_DemoExpectation a edu:ScaffoldingActivity ; rdfs:label "기대행동 시범보이기"@ko .
+edu:Act_MidDistance a edu:ScaffoldingActivity ; rdfs:label "중간단계의 거리두기"@ko .
+edu:Act_ExplainIfNeeded a edu:ScaffoldingActivity ; rdfs:label "필요에 따라 설명 제공하기"@ko .
+edu:Act_Modeling a edu:ScaffoldingActivity ; rdfs:label "모델링"@ko .
+edu:Act_EncourageQuestion a edu:ScaffoldingActivity ; rdfs:label "학습자의 발언과 질문을 고무하고 이용하기"@ko .
+
+# --- 5단계: 학습 안내 ---
+edu:Phase_05 a edu:InstructionalPhase ;
+    rdfs:label "학습 안내"@ko ;
+    edu:phaseOrder 5 ;
+    edu:hasActivity edu:Act_TaskControl, edu:Act_TopicFocus, edu:Act_GuidePractice, edu:Act_DirectTeaching, edu:Act_DemoThinking, edu:Act_ProvideHelp, edu:Act_Teaching, edu:Act_CognitiveStructure .
+
+edu:Act_TaskControl a edu:ScaffoldingActivity ; rdfs:label "과제 통제"@ko .
+edu:Act_TopicFocus a edu:ScaffoldingActivity ; rdfs:label "주제의 초점"@ko .
+edu:Act_GuidePractice a edu:ScaffoldingActivity ; rdfs:label "학습자의 실습 지도하고 조력하기"@ko .
+edu:Act_DirectTeaching a edu:ScaffoldingActivity ; rdfs:label "직접적인 가르침"@ko .
+edu:Act_DemoThinking a edu:ScaffoldingActivity ; rdfs:label "사고과정 시범 보이기"@ko .
+edu:Act_ProvideHelp a edu:ScaffoldingActivity ; rdfs:label "설정된 조력 제공하기"@ko .
+edu:Act_Teaching a edu:ScaffoldingActivity ; rdfs:label "교수하기"@ko .
+edu:Act_CognitiveStructure a edu:ScaffoldingActivity ; rdfs:label "인지적 구조화"@ko .
+
+# --- 6단계: 성취 수행 유도 ---
+edu:Phase_06 a edu:InstructionalPhase ;
+    rdfs:label "성취 수행 유도"@ko ;
+    edu:phaseOrder 6 ;
+    edu:hasActivity edu:Act_ComplexLang, edu:Act_InvitePartic, edu:Act_IncreaseEvidence, edu:Act_ReactToContrib, edu:Act_InduceClue, edu:Act_SelfSelectPartic, edu:Act_CheckLevel .
+
+edu:Act_ComplexLang a edu:ScaffoldingActivity ; rdfs:label "보다 복잡한 언어와 표현의 확대"@ko .
+edu:Act_InvitePartic a edu:ScaffoldingActivity ; rdfs:label "학습자 참여 권유하기"@ko .
+edu:Act_IncreaseEvidence a edu:ScaffoldingActivity ; rdfs:label "진술이나 입장 표명에 대한 근거의 증가"@ko .
+edu:Act_ReactToContrib a edu:ScaffoldingActivity ; rdfs:label "학생의 기여에 대한 반응"@ko .
+edu:Act_InduceClue a edu:ScaffoldingActivity ; rdfs:label "학습자가 단서를 제공하도록 유도하기"@ko .
+edu:Act_SelfSelectPartic a edu:ScaffoldingActivity ; rdfs:label "자기 선택적 순서가 포함된 일반적 참여"@ko .
+edu:Act_CheckLevel a edu:ScaffoldingActivity ; rdfs:label "학생의 인지적 정의적 상태 및 능력 수준 알고자 노력하기"@ko .
+
+# --- 7단계: 피드백 제공 ---
+edu:Phase_07 a edu:InstructionalPhase ;
+    rdfs:label "피드백 제공"@ko ;
+    edu:phaseOrder 7 ;
+    edu:hasActivity edu:Act_MarkKeyFeature, edu:Act_GiveFeedback, edu:Act_ConfirmUnderstanding, edu:Act_ContingencyMgmt, edu:Act_NonEvalFeedback, edu:Act_EmotionalSupport, edu:Act_FlexibleReaction .
+
+edu:Act_MarkKeyFeature a edu:ScaffoldingActivity ; rdfs:label "과제의 주요 특성 표시하기"@ko .
+edu:Act_GiveFeedback a edu:ScaffoldingActivity ; rdfs:label "피드백 주기"@ko .
+edu:Act_ConfirmUnderstanding a edu:ScaffoldingActivity ; rdfs:label "학습자 이해 확인 및 명료화하기"@ko .
+edu:Act_ContingencyMgmt a edu:ScaffoldingActivity ; rdfs:label "유관 조절"@ko .
+edu:Act_NonEvalFeedback a edu:ScaffoldingActivity ; rdfs:label "학습자의 사고를 직접적으로 평가하지 않는 피드백 제공하기"@ko .
+edu:Act_EmotionalSupport a edu:ScaffoldingActivity ; rdfs:label "정서적인 지지와 양성의 높은 수준 보여주기"@ko .
+edu:Act_FlexibleReaction a edu:ScaffoldingActivity ; rdfs:label "학습자의 실수에 유동적으로 반응"@ko .
+
+# --- 8단계: 수행 평가 ---
+edu:Phase_08 a edu:InstructionalPhase ;
+    rdfs:label "수행 평가"@ko ;
+    edu:phaseOrder 8 ;
+    edu:hasActivity edu:Act_SafeEnv, edu:Act_Patience, edu:Act_Questioning, edu:Act_HighDistance .
+
+edu:Act_SafeEnv a edu:ScaffoldingActivity ; rdfs:label "의욕적이면서도 위협적이지 않은 환경 제공하기"@ko .
+edu:Act_Patience a edu:ScaffoldingActivity ; rdfs:label "학습자가 답을 유출하기 위해서 협의하는 동안 인내하기"@ko .
+edu:Act_Questioning a edu:ScaffoldingActivity ; rdfs:label "질문하기"@ko .
+edu:Act_HighDistance a edu:ScaffoldingActivity ; rdfs:label "높은 단계의 거리두기"@ko .
+
+# --- 9단계: 파지 및 전이 제고 ---
+edu:Phase_09 a edu:InstructionalPhase ;
+    rdfs:label "파지 및 전이 제고"@ko ;
+    edu:phaseOrder 9 ;
+    edu:hasActivity edu:Act_OpenQuestion, edu:Act_ConnectedDisc, edu:Act_FadingSupport, edu:Act_Writing, edu:Act_InteractFluency .
+
+edu:Act_OpenQuestion a edu:ScaffoldingActivity ; rdfs:label "알려진 답이 거의 없는 질문"@ko .
+edu:Act_ConnectedDisc a edu:ScaffoldingActivity ; rdfs:label "연결된 담화 토론"@ko .
+edu:Act_FadingSupport a edu:ScaffoldingActivity ; rdfs:label "교사의 지지 강도 줄이기"@ko .
+edu:Act_Writing a edu:ScaffoldingActivity ; rdfs:label "쓰기"@ko .
+edu:Act_InteractFluency a edu:ScaffoldingActivity ; rdfs:label "상호작용에 있어 대화적 유창 사용하기"@ko .
